@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project UI Reconstruction</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        height: 100vh;
+        width: 100vw;
+        font-family: Arial, sans-serif;
+        background-color: white;
+        overflow-x: hidden;
+    }
+
+    /* 1. Image block: Behind the box */
+    .img-bg {
+        position: absolute;
+        width : 100%;
+        height: 500px;
+        background-color: lightblue;
+        top: 100px;
+        z-index: 1;
+    }
+
+    /* Navbar */
+    .navbar {
+        width: 100%;
+        height: 60px;
+        background: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 32px;
+        position: relative;
+        z-index: 10;
+    }
+
+    .nav-item {
+        color: blue;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    /* Main Box */
+    .box1 {
+        width: 300px;
+        height: 500px;
+        background: rgba(255, 255, 255, 0.7); 
+        border: 5px solid blue;
+        margin: 80px auto;
+        position: relative;
+        z-index: 5; 
+    }
+
+    /* 2. Kamui text: Front of box, on left border */
+    .text4 {
+        font-family: 'Jokerman', cursive, sans-serif;
+        font-size: 50px;
+        color: black;
+        position: absolute;
+        left: -90px; 
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 10; 
+    }
+
+    /* 3. '1 Load Project': Front of box, on bottom border */
+    .text-container {
+        position: absolute;
+        bottom: -35px; 
+        left: 20px; 
+        display: flex;
+        align-items: flex-end;
+        gap: 5px;
+        z-index: 10; 
+        animation: subtleMove 6s infinite ease-in-out;
+        white-space: nowrap;
+    }
+
+    @keyframes subtleMove {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(5px); }
+        100% { transform: translateY(0); }
+    }
+
+    .text1 {
+        font-size: 110px;
+        color: grey;
+        font-weight: bold;
+        font-family: Georgia, serif;
+        line-height: 0.8;
+    }
+
+    .text2 {
+        font-size: 28px;
+        color: grey;
+        font-family: 'Arial Narrow', Arial, sans-serif;
+        font-weight: bold;
+        padding-bottom: 5px;
+    }
+
+    /* Bottom Lists */
+    .list {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 20px;
+        margin-bottom: 50px;
+        position: relative;
+        z-index: 11;
+    }
+
+    ul {
+        list-style: none;
+        color: #555;
+    }
+
+    .parah {
+      margin:auto;
+      width: 90%;
+      max-width: 1150px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .red {
+      height :200px;
+      width: 100%;
+      max-width: 1150px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      background-color: red;
+      margin: 20px auto;
+    }
+
+    .logo-box {
+      border: 3px solid black;
+      background-color: grey;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 64px;
+      width: 64px;
+      margin: 40px auto;
+    }
+
+    .red-shade {
+      height: 300px;
+      width: 100%;
+      max-width: 1150px;
+      color: white;
+      background-color: darkred;
+      margin: auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .redss {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      max-width: 1150px; 
+      margin: 0 auto;
+    }
+
+    .redss > div {
+      flex: 1; 
+      height: 64px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+    }
+
+    .red1 { background-color: #FF0000; }
+    .red2 { background-color: #FF4D6D; }
+    .red3 { background-color: #FF8FAB; }
+    .red4 { background-color: #FFC2D1; }
+
+    .black-shade {
+      height: 300px;
+      width: 100%;
+      max-width: 1150px;
+      color: white;
+      background-color: rgb(0, 0, 0);
+      margin: 40px auto 0px auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .blacks {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      max-width: 1150px; 
+      margin: 0 auto;
+    }
+
+    .blacks > div {
+      flex: 1; 
+      height: 64px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+    }
+
+    .black1 { background-color: #000000; }
+    .black2 { background-color: #2C2C2C; }
+    .black3 { background-color: #555555; }
+    .black4 { background-color: #7E7E7E; }
+
+    .grey-shade {
+      height: 300px;
+      width: 100%;
+      max-width: 1150px;
+      color: white;
+      background-color: rgb(0, 0, 0);
+      margin: 40px auto 0px auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .greys {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      max-width: 1150px; 
+      margin: 0 auto;
+    }
+
+    .greys > div {
+      flex: 1; 
+      height: 64px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+    }
+
+    .grey1 { background-color: #A9A9A9; }
+    .grey2 { background-color: #C0C0C0; }
+    .grey3 { background-color: #DCDCDC; }
+    .grey4 { background-color: #FFFFFF; }
+
+    .font-shade{
+      display: flex;
+      justify-content: left;
+      margin: 100px 200px 0px 200px;
+      align-items: center;
+      
+    }
+
+    .font1
+    {
+      color: #555;
+      font-size: 128px;
+    }
+    .font2
+    {
+      color: #0c0c0c;
+      font-size: 128px;
+    }    .font3
+    {
+      color: #332828;
+      font-size: 128px;
+    }    .font4
+    {
+      color: #bcb3b3;
+      font-size: 128px;
+    }
+.grey-bg {
+    background-color: #e4e4e4;
+    width: 100%;
+    padding-bottom: 50px; 
+}
+
+.box-half {
+    height: 300px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto; 
+}
+
+.box-half1 {
+    background-color: red;
+    flex: 1; 
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+}
+
+.box-half2 {
+    background-color: black;
+    flex: 1; 
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+}
+
+.img1{
+  margin: 100px auto;
+  width : 800px;
+  height: 800px;
+  background-color: lightgray;
+  top: 100px;
+  z-index: 1;
+}
+
+.img2{
+  margin: 100px auto;
+  width : 800px;
+  height: 800px;
+  background-color: lightgrey;
+  top: 100px;
+  z-index: 1;
+}
+
+.computer{
+  margin: 100px;
+    text-align:center;
+}
+
+.monitor{
+    width:300px;
+    height:180px;
+    background:#111;
+    border:8px solid #444;
+    border-radius:8px;
+    margin:auto;
+}
+
+.screen{
+    width:100%;
+    height:100%;
+    background: rgb(255, 255, 255)
+}
+
+.stand{
+    width:50px;
+    height:40px;
+    background:#555;
+    margin:auto;
+}
+
+.base{
+    width:150px;
+    height:10px;
+    background:#333;
+    margin:auto;
+    border-radius:5px;
+}
+
+.section1 { height: 800px; }
+    .section1 .img1 { width: 70%; background-color: white; height: 100%; }
+    .section1 .img2 { width: 15%; background-color: black; height: 100%; }
+    .section1 .img3 { width: 15%; background-color: white; height: 100%; }
+
+    .section2 { height: 800px; }
+    .section2 .img1 { width: 30%; background-color: black; height: 100%; }
+    .section2 .img2 { width: 70%; background-color: white; height: 100%; }
+</style>
+</head>
+
+<body>
+
+    <div class="img-bg"></div>
+
+    <nav class="navbar">
+        <div class="nav-item">Profile</div>
+        <div class="nav-item">Logo</div>
+        <div class="nav-item">Project</div>
+    </nav>
+
+    <div class="box1">
+        <div class="text4">KAMUI</div>
+        <div class="text-container">
+            <div class="text1">1</div>
+            <div class="text2">Load Project</div>
+        </div>
+    </div>
+
+    <div class="list">
+        <div class="list1"><ul><li>item 1</li><li>item 2</li><li>item 3</li></ul></div>
+        <div class="list2"><ul><li>item 1</li><li>item 2</li><li>item 3</li></ul></div>
+        <div class="list3"><ul><li>item 1</li><li>item 2</li><li>item 3</li></ul></div>
+    </div>
+
+    <div class="parah">
+        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Hic illum dicta a, repellat voluptates totam cupiditate consectetur explicabo vel dolores, pariatur esse commodi! Lorem ipsum dolor sit amet consectetur, adipisicing elit. Hic illum dicta a, repellat voluptates totam cupiditate consectetur explicabo vel dolores, pariatur esse commodi! 
+    </div>
+
+    <div class="red">
+        <h1>KAMUI</h1>
+    </div>
+
+    <div class="logo-box"><p>logo</p></div>
+
+    <div class="red-shade">
+        KAMUI
+    </div>
+
+    <div class="redss">
+        <div class="red1"></div>
+        <div class="red2"></div>
+        <div class="red3"></div> 
+        <div class="red4"></div>
+    </div>
+
+    <div class="black-shade">
+        KAMUI
+    </div>
+
+    <div class="blacks">
+        <div class="black1"></div>
+        <div class="black2"></div>
+        <div class="black3"></div> 
+        <div class="black4"></div>
+    </div>
+
+    <div class="black-shade">
+        KAMUI
+    </div>
+
+    <div class="blacks">
+        <div class="black1"></div>
+        <div class="black2"></div>
+        <div class="black3"></div> 
+        <div class="black4"></div>
+    </div>
+
+    <div class="font-shade">
+      <p class="font1">Aa</p>
+       <p class="font2">Bb</p>
+        <p class="font3">Cc</p>
+         <p class="font4">123</p>
+  
+    </div>
+    
+    <div class="parah">
+        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Hic illum dicta a, repellat voluptates totam cupiditate consectetur explicabo vel dolores, pariatur esse commodi! Lorem ipsum dolor sit amet consectetur, adipisicing elit. Hic illum dicta a, repellat voluptates totam cupiditate consectetur explicabo vel dolores, pariatur esse commodi!
+    </div>
+
+    <div class="red-shade">
+        KAMUI
+    </div>
+
+    <div class="parah">
+        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Hic illum dicta a, repellat voluptates totam cupiditate consectetur explicabo vel dolores, pariatur esse commodi! Lorem ipsum dolor sit amet consectetur, adipisicing elit. Hic illum dicta a, repellat voluptates totam cupiditate consectetur explicabo vel dolores, pariatur esse commodi!
+    </div>
+
+    <div class="grey-bg">
+      <div class="box-half">
+        <div class="box-half1">RED</div>
+        <div class="box-half2">BLACK</div>
+      </div>
+      <div class="img1"></div>
+      <div class="img2"></div>
+      <div class="parah">
+        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Hic illum dicta a, repellat voluptates totam cupiditate consectetur explicabo vel dolores, pariatur esse commodi! Lorem ipsum dolor sit amet consectetur, adipisicing elit. Hic illum dicta a, repellat voluptates totam cupiditate consectetur explicabo vel dolores, pariatur esse commodi!
+      </div>
+    </div>
+
+    <div class="computer">
+    
+    <div class="monitor">
+        <div class="screen"></div>
+    </div>
+
+    <div class="stand"></div>
+    <div class="base"></div>
+
+    <div class="grey-bg">
+      <div class="section1">
+        <div class="img1"></div>
+        <div class="img2"></div>
+        <div class="img3"></div>
+      </div>
+
+      <div class="section2">
+        <div class="img1"></div>
+        <div class="img2"></div>
+      </div>
+
+      <div class="section2">
+        <div class="img1"></div>
+        <div class="img2"></div>
+      </div>
+
+      <div class="section2">
+        <div class="img1"></div>
+        <div class="img2"></div>
+      </div>
+
+
+</div>
+
+</body>
+</html>
+

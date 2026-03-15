@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project UI Reconstruction</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        height: 100vh;
+        width: 100vw;
+        font-family: Arial, sans-serif;
+        background-color: white; /* Light grey to see the white box better */
+        overflow-x: hidden;
+    }
+
+    /* 1. Image block: Behind the box and slightly to the right */
+    .img-bg {
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        background-color: lightblue;
+        top: 220px;
+        left: 55%; /* Shifted right of center */
+        z-index: 1; /* Lower than the box */
+        animation: moveBg 6s infinite ease-in-out;
+    }
+
+    @keyframes moveBg {
+        0% { transform: translate(0, 0); }
+        50% { transform: translate(20px, -20px); }
+        100% { transform: translate(0, 0); }
+    }
+
+    /* Navbar */
+    .navbar {
+        width: 100%;
+        height: 60px;
+        background: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 32px;
+        position: relative;
+        z-index: 10;
+    }
+
+    .nav-item {
+        color: blue;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    /* Main Box */
+    .box1 {
+        width: 300px;
+        height: 500px;
+        background: rgba(255, 255, 255, 0.7); /* Semi-transparent white */
+        border: 5px solid blue;
+        margin: 80px auto;
+        position: relative;
+        z-index: 5; /* Middle layer: Above bg, below text */
+    }
+
+    /* 2. Kamui text: Front of box, on left border */
+    .text4 {
+        font-family: 'Jokerman', cursive, sans-serif;
+        font-size: 50px;
+        color: black;
+        position: absolute;
+        left: -90px; /* Overlaps the left border */
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 10; /* Top layer */
+    }
+
+    /* 3. '1 Load Project': Front of box, on bottom border */
+    .text-container {
+        position: absolute;
+        bottom: -35px; /* Overlaps the bottom border */
+        left: 20px; 
+        display: flex;
+        align-items: flex-end;
+        gap: 5px;
+        z-index: 10; /* Top layer */
+        animation: subtleMove 6s infinite ease-in-out;
+        white-space: nowrap;
+    }
+
+    @keyframes subtleMove {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(5px); }
+        100% { transform: translateY(0); }
+    }
+
+    /* Text Styling */
+    .text1 {
+        font-size: 110px;
+        color: grey;
+        font-weight: bold;
+        font-family: Georgia, serif;
+        line-height: 0.8;
+    }
+
+    .text2 {
+        font-size: 28px;
+        color: grey;
+        font-family: 'Arial Narrow', Arial, sans-serif;
+        font-weight: bold;
+        padding-bottom: 5px;
+    }
+
+    /* Bottom Lists */
+    .list {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 20px;
+    }
+
+    ul {
+        list-style: none;
+        color: #555;
+    }
+
+    .parah{
+      margin: 50px 200px;
+      justify-content: center;
+      align-items: center;
+      width: 1150px;
+    }
+
+.main
+{
+  gap:150px;
+  display: flex;
+  justify-content: center;
+  font-size: 24px;
+  font-style: italic;
+}
+
+
+
+    
+</style>
+</head>
+
+<body>
+
+    <div class="img-bg"></div>
+
+    <nav class="navbar">
+        <div class="nav-item">Profile</div>
+        <div class="nav-item">Logo</div>
+        <div class="nav-item">Project</div>
+    </nav>
+
+    <div class="box1">
+        <div class="text4">KAMUI</div>
+
+        <div class="text-container">
+            <div class="text1">1</div>
+            <div class="text2">Load Project</div>
+        </div>
+    </div>
+
+    <div class="main">
+      <div class="list1">resume</div>  
+      <div class="list2">personal portfolio</div>
+      <div class="list3">projects</div>
+    </div>
+
+</body>
+</html>
